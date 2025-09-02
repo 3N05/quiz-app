@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Custom & API Quiz</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Quiz</h1>
+
+<div class="container">
+
+  <!-- API Subjects -->
+  <div class="panel">
+    <h2>API Subjects</h2>
+    <div id="api-subjects"></div>
+  </div>
+
+  <!-- Custom Subjects -->
+  <div class="panel">
+    <h2>Custom Subjects</h2>
+    <div id="custom-subjects"></div>
+    <button id="new-subject-btn">Create New Subject</button>
+    <button id="manage-customs">View All Custom Subjects</button>
+  </div>
+
+  <!-- Create Subject / Question -->
+  <div class="panel" id="create-panel">
+    <h2>Create Subject / Question</h2>
+    <input type="text" id="new-subject-name" placeholder="Subject name"><br><br>
+    <textarea id="new-q" placeholder="Question"></textarea><br>
+    <input type="text" id="new-a" placeholder="Option A"><br>
+    <input type="text" id="new-b" placeholder="Option B"><br>
+    <input type="text" id="new-c" placeholder="Option C"><br>
+    <input type="text" id="new-d" placeholder="Option D"><br>
+    Correct option (0-3): <input type="number" id="new-correct" min="0" max="3"><br><br>
+    <button id="add-question">Add Question</button>
+    <button id="create-subject">Create Subject</button>
+  </div>
+
+</div>
+
+<!-- Control Panel -->
+<div class="panel" id="control-panel">
+  <h2>Selected</h2>
+  <p>Title: <span id="selected-title">None</span></p>
+  <p>Type: <span id="selected-type"></span></p>
+  <select id="mode-select">
+    <option value="api">API</option>
+    <option value="custom">Custom</option>
+  </select>
+  <div id="api-options">
+    Number of questions: <input type="number" id="amount" value="5" min="1" max="50"><br>
+    Difficulty:
+    <select id="difficulty">
+      <option value="">Any</option>
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select><br>
+    <button id="start-btn">Start API Quiz</button>
+  </div>
+  <div id="custom-info" class="hidden">
+    <button id="start-custom-btn">Start Custom Quiz</button>
+  </div>
+</div>
+
+<!-- Quiz Panel -->
+<div class="panel hidden" id="quiz-panel">
+  <h2 id="meta-sub"></h2>
+  <p id="meta-progress"></p>
+  <p id="question-text"></p>
+  <div id="answers"></div>
+  <p id="progress"></p>
+  <p id="score-display"></p>
+  <button id="next-btn">Next</button>
+  <button id="quit-btn">Quit</button>
+</div>
+
+<!-- Results -->
+<div class="panel hidden" id="result-panel">
+  <h2 id="final-title"></h2>
+  <p id="final-msg"></p>
+  <button id="restart-btn">Restart Quiz</button>
+  <button id="back-menu-btn">Back to Menu</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
